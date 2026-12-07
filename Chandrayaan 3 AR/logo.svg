@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="R Rocket Logo">
+  <defs>
+    <!-- Cosmic badge background -->
+    <radialGradient id="spaceBg" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#173468" />
+      <stop offset="65%" stop-color="#0a1936" />
+      <stop offset="100%" stop-color="#050b18" />
+    </radialGradient>
+
+    <!-- Outer ring gradient (Indian tricolor / space cyan accent) -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="50%" stop-color="#7fffd4" />
+      <stop offset="100%" stop-color="#ff9933" />
+    </linearGradient>
+
+    <!-- Metallic cyan-silver gradient for the letter R -->
+    <linearGradient id="letterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#9beeff" />
+      <stop offset="100%" stop-color="#00a8e8" />
+    </linearGradient>
+
+    <!-- Rocket body gradient -->
+    <linearGradient id="rocketBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#dbeafe" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Rocket nose & fin accent -->
+    <linearGradient id="rocketAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b00" />
+      <stop offset="100%" stop-color="#ffb703" />
+    </linearGradient>
+
+    <!-- Exhaust flame gradient -->
+    <linearGradient id="flameGrad" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#ffe066" />
+      <stop offset="65%" stop-color="#ff6b00" />
+      <stop offset="100%" stop-color="#ff2a00" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Soft glow filter -->
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Clip for the stem overlap so rocket passes THROUGH the R -->
+    <clipPath id="stemFrontClip">
+      <rect x="48" y="94" width="29" height="68" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Badge -->
+  <circle cx="100" cy="100" r="93" fill="url(#spaceBg)" stroke="url(#ringGrad)" stroke-width="4" />
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#7fffd4" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="6 4" />
+
+  <!-- Subtle background stars -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="40" cy="52" r="1.6" />
+    <circle cx="158" cy="128" r="1.5" />
+    <circle cx="52" cy="154" r="1.2" />
+    <circle cx="150" cy="48" r="1.3" />
+    <path d="M 164 82 L 166 87 L 171 89 L 166 91 L 164 96 L 162 91 L 157 89 L 162 87 Z" fill="#7fffd4" />
+    <path d="M 34 92 L 35.5 96 L 39.5 97.5 L 35.5 99 L 34 103 L 32.5 99 L 28.5 97.5 L 32.5 96 Z" fill="#ffd166" />
+  </g>
+
+  <!-- Tilted orbital ring behind -->
+  <ellipse cx="100" cy="100" rx="78" ry="26" transform="rotate(-32 100 100)"
+           fill="none" stroke="#00e5ff" stroke-opacity="0.28" stroke-width="2" />
+
+  <!-- Letter R (full base layer) -->
+  <g id="letter-R">
+    <path d="M 54 42
+             L 112 42
+             C 138 42 149 55 149 74
+             C 149 91 139 102 120 105
+             L 151 158
+             L 124 158
+             L 97 107
+             L 77 107
+             L 77 158
+             L 54 158 Z
+             M 77 61
+             L 77 88
+             L 110 88
+             C 122 88 126 83 126 74.5
+             C 126 66 122 61 110 61 Z"
+          fill="url(#letterGrad)" fill-rule="evenodd"
+          stroke="#06284d" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Rocket passing diagonally through the R (bottom-left to top-right) -->
+  <g transform="translate(98, 88) rotate(-38)" filter="url(#glow)">
+    <!-- Exhaust Flame -->
+    <path d="M -32 -6 C -54 -11 -76 -4 -88 0 C -76 4 -54 11 -32 6 Z" fill="url(#flameGrad)" />
+    <path d="M -32 -3 C -46 -6 -60 -2 -68 0 C -60 2 -46 6 -32 3 Z" fill="#fff7ae" opacity="0.9" />
+
+    <!-- Top & Bottom Fins -->
+    <path d="M -18 -9 L -33 -19 L -35 -8 L -28 -6 Z" fill="url(#rocketAccent)" stroke="#081b33" stroke-width="1.2" />
+    <path d="M -18 9 L -33 19 L -35 8 L -28 6 Z" fill="url(#rocketAccent)" stroke="#081b33" stroke-width="1.2" />
+    <!-- Center Fin -->
+    <path d="M -20 0 L -34 -2.5 L -34 2.5 Z" fill="#138808" />
+
+    <!-- Thruster Nozzle -->
+    <polygon points="-28,-6 -34,-8 -34,8 -28,6" fill="#334155" stroke="#081b33" stroke-width="1" />
+
+    <!-- Rocket Main Fuselage -->
+    <path d="M -28 -9.5 L 18 -9.5 C 34 -9.5 48 -4 56 0 C 48 4 34 9.5 18 9.5 L -28 9.5 Z"
+          fill="url(#rocketBody)" stroke="#081b33" stroke-width="1.6" />
+
+    <!-- Nose Cone Accent -->
+    <path d="M 32 -7.6 C 42 -5 50 -2 56 0 C 50 2 42 5 32 7.6 Z"
+          fill="url(#rocketAccent)" />
+
+    <!-- Racing Stripe -->
+    <rect x="-25" y="-2" width="44" height="4" rx="2" fill="#00a8e8" opacity="0.85" />
+
+    <!-- Porthole Window -->
+    <circle cx="12" cy="0" r="5" fill="#0f294a" stroke="#7fffd4" stroke-width="1.8" />
+    <circle cx="13.5" cy="-1.5" r="1.5" fill="#ffffff" opacity="0.8" />
+  </g>
+
+  <!-- Foreground vertical stem slice of R so the rocket visibly passes UNDER the stem & OVER the bowl -->
+  <g clip-path="url(#stemFrontClip)">
+    <path d="M 54 42
+             L 112 42
+             C 138 42 149 55 149 74
+             C 149 91 139 102 120 105
+             L 151 158
+             L 124 158
+             L 97 107
+             L 77 107
+             L 77 158
+             L 54 158 Z"
+          fill="url(#letterGrad)"
+          stroke="#06284d" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+</svg>
