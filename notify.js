@@ -1,4 +1,11 @@
 (function () {
+    var STORAGE_KEY = 'ch3_revamp_notice_shown';
+
+    function isContactPage() {
+        var path = window.location.pathname || '';
+        return /(?:^|\/|\\)contact\.html$/i.test(path);
+    }
+
     function showRevampNotice() {
         if (document.querySelector('.revamp-overlay')) {
             return;
@@ -67,9 +74,35 @@
         document.body.appendChild(overlay);
     }
 
+    function initRevampNotice() {
+        var footerButtons = document.querySelectorAll('.footer-revamp-btn');
+        for (var i = 0; i < footerButtons.length; i++) {
+            footerButtons[i].addEventListener('click', function (e) {
+                e.preventDefault();
+                showRevampNotice();
+            });
+        }
+
+        var hasShownOnLaunch = false;
+        try {
+            hasShownOnLaunch = sessionStorage.getItem(STORAGE_KEY) === '1';
+        } catch (err) {
+            hasShownOnLaunch = false;
+        }
+
+        if (isContactPage() || !hasShownOnLaunch) {
+            try {
+                sessionStorage.setItem(STORAGE_KEY, '1');
+            } catch (err) {
+                // Ignore storage errors in restricted contexts
+            }
+            showRevampNotice();
+        }
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', showRevampNotice);
+        document.addEventListener('DOMContentLoaded', initRevampNotice);
     } else {
-        showRevampNotice();
+        initRevampNotice();
     }
 })();
